@@ -19,7 +19,7 @@ curr_date = time.strftime("%Y-%m-%d", time.localtime())
 days_df = _a_trade_cal_df[(_a_trade_cal_df['dt'] > curr_date) & (_a_trade_cal_df['dt'] < end_dt)]
 date_interval = len(days_df)
 if date_interval < 30:
-    print(f"a-trade-calendar dt cnt: {len(_a_trade_cal_df)},  日期区间：{_a_trade_cal_df.iloc[0]['dt']} to {end_dt}。⚠️ 您的应用版本已经老旧。请尽快尝试更新(pip install --upgrade a-trade-calendar)以获得最新A股交易日历！🔝")
+    print(f"a-trade-calendar dt cnt: {len(_a_trade_cal_df)},  日期区间：{_a_trade_cal_df.iloc[0]['dt']} to {end_dt}。⚠️ 您的应用版本已经老旧。请尽快尝试更新(pip install --upgrade a-trade-calendar)以获得最新A股交易日历！或使用其它交易日历工具替代！🔝")
 
 
 def _get_curr_date():
