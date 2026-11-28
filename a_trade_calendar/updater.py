@@ -30,6 +30,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from importlib.metadata import version
 try:
     # Python 3.9+ 推荐用这个方式定位包内数据文件
     from importlib.resources import files as _res_files
@@ -78,7 +79,10 @@ def _cache_dir() -> Path:
         base = os.path.expanduser("~/Library/Caches")
     else:  # Linux 及其他
         base = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
-    d = Path(base) / PACKAGE_NAME
+
+    package_version = version(PACKAGE_NAME)
+    d = Path(base) / PACKAGE_NAME / package_version
+
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -285,7 +289,9 @@ def get_calendar_path(auto_update: bool = True) -> str:
 
 
 if __name__ == "__main__":
-    # 直接运行本文件可手动测试:python updater.py
-    changed = update(force=True, verbose=True)
-    print("本次是否更新了文件:", changed)
-    print("当前使用的文件路径:", get_calendar_path(auto_update=False))
+    # # 直接运行本文件可手动测试:python updater.py
+    # changed = update(force=True, verbose=True)
+    # print("本次是否更新了文件:", changed)
+    # print("当前使用的文件路径:", get_calendar_path(auto_update=False))
+
+    print(get_calendar_path())
